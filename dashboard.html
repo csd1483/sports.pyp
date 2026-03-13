@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero dashboard-hero">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Quick overview of your sports hub activity.</p>
+  </div>
+  <img src="{{ url_for('static', filename='img/ball.svg') }}" alt="Sports ball" class="hero-img" />
+</section>
+
+<section class="stats stagger">
+  <div class="stat-card">
+    <h3>Players</h3>
+    <p><span class="count" data-count="{{ stats.players }}">0</span></p>
+    <div class="stat-icon">👥</div>
+  </div>
+  <div class="stat-card">
+    <h3>Matches</h3>
+    <p><span class="count" data-count="{{ stats.matches }}">0</span></p>
+    <div class="stat-icon">🏟️</div>
+  </div>
+  <div class="stat-card">
+    <h3>Orders</h3>
+    <p><span class="count" data-count="{{ stats.orders }}">0</span></p>
+    <div class="stat-icon">🧾</div>
+  </div>
+  <div class="stat-card">
+    <h3>Users</h3>
+    <p><span class="count" data-count="{{ stats.users }}">0</span></p>
+    <div class="stat-icon">🛡️</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <form method="post" action="{{ url_for('demo_seed') }}">
+      <button class="btn" type="submit">Load Demo Data</button>
+    </form>
+  </div>
+  <p class="helper">Use this once to populate teams, players, matches, and store orders.</p>
+</section>
+
+<section class="panel">
+  <h2>Activity Chart</h2>
+  <div class="chart-wrap">
+    <canvas id="activityChart" width="400" height="200"></canvas>
+  </div>
+  <div class="bar-chart">
+    {% for c in chart %}
+      <div class="bar-row">
+        <div class="bar-label">{{ c.label }}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: {{ c.percent }}%"></div>
+        </div>
+        <div class="bar-value">{{ c.value }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Recent Players</h2>
+    {% if not recent_players %}
+      <p class="empty">No players yet.</p>
+    {% else %}
+      <ul class="list">
+        {% for p in recent_players %}
+          <li>{{ p.name }} - {{ p.sport }} ({{ p.joined }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Recent Matches</h2>
+    {% if not recent_matches %}
+      <p class="empty">No matches yet.</p>
+    {% else %}
+      <ul class="list">
+        {% for m in recent_matches %}
+          <li>{{ m.team_a }} vs {{ m.team_b }} - {{ m.match_date }}{% if m.score_a is not none %} ({{ m.score_a }}-{{ m.score_b }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Recent Orders</h2>
+  {% if not recent_orders %}
+    <p class="empty">No orders yet.</p>
+  {% else %}
+    <ul class="list">
+      {% for o in recent_orders %}
+        <li>{{ o.buyer }} - {{ o.item }} (Rs {{ '%.2f'|format(o.total) }})</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const ctx = document.getElementById('activityChart');
+  if (ctx && window.Chart) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Players', 'Matches', 'Orders', 'Users'],
+        datasets: [{
+          label: 'Counts',
+          data: [{{ stats.players }}, {{ stats.matches }}, {{ stats.orders }}, {{ stats.users }}],
+          backgroundColor: ['#0b6e4f', '#124e78', '#ffd68a', '#4b5b61']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

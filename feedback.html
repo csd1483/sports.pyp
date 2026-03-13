@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Feedback</h1>
+  {% if error %}
+    <div class="alert">{{ error }}</div>
+  {% endif %}
+  <form class="form" method="post">
+    <div class="field">
+      <label>Name</label>
+      <input name="name" required />
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input name="email" type="email" placeholder="Optional" />
+    </div>
+    <div class="field">
+      <label>Rating (1-5)</label>
+      <input name="rating" type="number" min="1" max="5" required />
+    </div>
+    <div class="field">
+      <label>Message</label>
+      <input name="message" required />
+    </div>
+    <button class="btn" type="submit">Submit Feedback</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Recent Feedback</h2>
+  {% if not feedbacks %}
+    <p class="empty">No feedback yet.</p>
+  {% else %}
+  <ul class="list">
+    {% for f in feedbacks %}
+      <li>
+        <strong>{{ f.name }}</strong> ({{ f.rating }}/5): {{ f.message }}
+        {% if session.get('role') == 'admin' %}
+          <form method="post" action="{{ url_for('delete_feedback', feedback_id=f.id) }}" class="inline-form" onsubmit="return confirm('Delete this feedback?');">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

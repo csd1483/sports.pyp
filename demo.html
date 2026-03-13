@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Sports Hub - Product Demo</h1>
+    <p>A clean, startup-ready sports management platform for teams, matches, and operations.</p>
+    <div class="hero-stats stagger">
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.players }}">0</span>
+        <span>Players</span>
+      </div>
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.teams }}">0</span>
+        <span>Teams</span>
+      </div>
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.matches }}">0</span>
+        <span>Matches</span>
+      </div>
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.orders }}">0</span>
+        <span>Orders</span>
+      </div>
+    </div>
+  </div>
+  <img src="{{ url_for('static', filename='img/players.svg') }}" alt="Players" class="hero-img" />
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Role-Based Admin</h2>
+    <p>Secure admin panel, audit logs, and controlled edits for core operations.</p>
+  </div>
+  <div class="card">
+    <h2>Team & Player Ops</h2>
+    <p>Roster assignment, stats tracking, max-player filters, and subs.</p>
+  </div>
+  <div class="card">
+    <h2>Match Center</h2>
+    <p>Scheduling, score updates, timeline events, and match detail pages.</p>
+  </div>
+  <div class="card">
+    <h2>Reports & Exports</h2>
+    <p>Charts, CSV export, PDF reports, and audit history.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Live Screenshots to Capture</h2>
+  <ul class="list">
+    <li>Dashboard with stats + chart</li>
+    <li>Players page with filter + leaderboard</li>
+    <li>Match detail with timeline</li>
+    <li>Reports page with line chart</li>
+    <li>Admin audit log</li>
+  </ul>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Built for Internship-Ready Delivery</h2>
+    <p>Clean UI, complete CRUD, security flows, and real operational dashboards.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn" href="{{ url_for('portfolio') }}">View Portfolio</a>
+    <a class="btn ghost" href="{{ url_for('reports_page') }}">Open Reports</a>
+  </div>
+</section>
+{% endblock %}

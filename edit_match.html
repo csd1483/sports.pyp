@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Edit Match</h1>
+  <form class="form" method="post">
+    <div class="field">
+      <label>Sport</label>
+      <select name="sport" required>
+        {% for s in sports %}
+          <option value="{{ s }}" {% if s == match.sport %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Team A</label>
+      <input name="team_a" value="{{ match.team_a }}" required />
+    </div>
+    <div class="field">
+      <label>Team B</label>
+      <input name="team_b" value="{{ match.team_b }}" required />
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input name="match_date" type="date" value="{{ match.match_date }}" required />
+    </div>
+    <div class="field">
+      <label>Venue</label>
+      <input name="venue" value="{{ match.venue }}" />
+    </div>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn ghost" href="{{ url_for('matches_page') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

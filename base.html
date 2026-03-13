@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sports Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body data-theme="{{ theme }}">
+    <div class="bg"></div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Sports Hub" class="logo" />
+        </div>
+        <span class="subtitle">Players, matches, and store in one place</span>
+      </div>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">Overview</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('demo') }}">Demo</a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('players_page') }}">Players</a>
+        <a href="{{ url_for('teams_page') }}">Teams</a>
+        <a href="{{ url_for('matches_page') }}">Matches</a>
+        <a href="{{ url_for('standings_page') }}">Standings</a>
+        <a href="{{ url_for('store_page') }}">Store</a>
+        <a href="{{ url_for('reports_page') }}">Reports</a>
+        <a href="{{ url_for('feedback_page') }}">Feedback</a>
+        {% if session.get('user_id') %}
+          <span class="chip">Hi, {{ session.get('username') }}</span>
+          <a href="{{ url_for('account') }}">Account</a>
+        {% if session.get('role') == 'admin' %}
+          <a href="{{ url_for('admin_users') }}">Admin</a>
+          <a href="{{ url_for('admin_access') }}">Admin Access</a>
+          <a href="{{ url_for('admin_audit') }}">Audit</a>
+        {% endif %}
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Sports Hub</div>
+          <p class="footer-text">A mini sports management platform for players, matches, and store operations.</p>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <ul class="footer-list">
+            <li><a href="{{ url_for('about') }}">Overview</a></li>
+            <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+            <li><a href="{{ url_for('demo') }}">Demo</a></li>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('players_page') }}">Players</a></li>
+            <li><a href="{{ url_for('teams_page') }}">Teams</a></li>
+            <li><a href="{{ url_for('matches_page') }}">Matches</a></li>
+            <li><a href="{{ url_for('standings_page') }}">Standings</a></li>
+            <li><a href="{{ url_for('store_page') }}">Store</a></li>
+            <li><a href="{{ url_for('reports_page') }}">Reports</a></li>
+            <li><a href="{{ url_for('feedback_page') }}">Feedback</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Contact</div>
+          <p class="footer-text">support@sportshub.local</p>
+          <p class="footer-text">Club Hours: {{ club_hours }}</p>
+          <div class="footer-social">
+            <a href="https://github.com/dharshan-cs" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/dharshan-cs-bb11a7381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p class="footer-text">{{ profile.name }} · {{ profile.role }}</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Sports Hub. All rights reserved.</div>
+    </footer>
+    {% block scripts %}{% endblock %}
+    <script>
+      document.querySelectorAll('.stagger > *').forEach((el, i) => {
+        el.style.animationDelay = `${i * 80}ms`;
+      });
+      const counters = document.querySelectorAll('[data-count]');
+      counters.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const tick = () => {
+          current += step;
+          if (current >= target) current = target;
+          el.textContent = current;
+          if (current < target) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    </script>
+  </body>
+</html>

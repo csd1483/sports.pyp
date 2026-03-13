@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.role }}</p>
+    <p class="helper">{{ profile.location }} · {{ profile.email }} · {{ profile.phone }}</p>
+  </div>
+  <img src="{{ url_for('static', filename='img/players.svg') }}" alt="Players" class="hero-img" />
+</section>
+
+<section class="panel">
+  <h2>Professional Summary</h2>
+  <p>BCA student and frontend developer intern candidate with practical project experience in HTML, CSS, JavaScript, React, and Next.js. Comfortable building responsive interfaces, integrating REST APIs, and following accessibility and clean code practices.</p>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Technical Skills</h2>
+    <ul class="list">
+      <li>Frontend: HTML5, CSS3, JavaScript, React, Next.js</li>
+      <li>Backend: Node.js, Express.js, REST API development and integration</li>
+      <li>Database: MongoDB</li>
+      <li>Tools: GitHub, responsive design, accessibility-first UI</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Education</h2>
+    <ul class="list">
+      <li>BCA, Christ University (Yeshwanthpur Campus)</li>
+      <li>1st Year (Current)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Projects</h2>
+  <ul class="list">
+    <li><strong>Sports Management Platform</strong> - Role-based platform with APIs and integrated frontend views. (Angular, Node.js, Express, MongoDB)</li>
+    <li><strong>AI Mood Environment</strong> - Adaptive UI modules with REST APIs. (Next.js, React, Node.js, MongoDB)</li>
+    <li><strong>Animated Personal Portfolio</strong> - Responsive portfolio with animations. (HTML, CSS, JavaScript)</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Certifications</h2>
+  <ul class="list">
+    <li>HTML Certificate</li>
+    <li>CSS3 Certificate</li>
+    <li>JavaScript Certificate</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Career Objective</h2>
+  <p>Seeking a Frontend Developer Internship to contribute to product teams, learn industry best practices, and grow into a reliable software engineer.</p>
+</section>
+{% endblock %}
+

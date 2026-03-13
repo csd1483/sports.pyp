@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Edit Player</h1>
+  <form class="form" method="post">
+    <div class="field">
+      <label>Name</label>
+      <input name="name" value="{{ player.name }}" required />
+    </div>
+    <div class="field">
+      <label>Sport</label>
+      <select name="sport" required>
+        {% for s in sports %}
+          <option value="{{ s }}" {% if s == player.sport %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Age</label>
+      <input name="age" type="number" min="5" max="70" value="{{ player.age }}" required />
+    </div>
+    <div class="field">
+      <label>Phone</label>
+      <input name="phone" value="{{ player.phone }}" />
+    </div>
+    <div class="field">
+      <label>Team</label>
+      <select name="team_id">
+        <option value="">No team</option>
+        {% for t in teams %}
+          <option value="{{ t.id }}" {% if player.team_id == t.id %}selected{% endif %}>{{ t.name }} ({{ t.sport }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn ghost" href="{{ url_for('players_page') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

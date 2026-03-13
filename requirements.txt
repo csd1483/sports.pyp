@@ -1,0 +1,5 @@
+Flask==3.0.3
+reportlab==4.2.2
+qrcode==7.4.2
+pillow==10.4.0
+webauthn==1.11.1

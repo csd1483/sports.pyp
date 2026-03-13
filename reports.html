@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Reports</h1>
+  <form class="form" method="get">
+    <div class="field">
+      <label>Sport</label>
+      <select name="sport" required>
+        {% for s in sports %}
+          <option value="{{ s }}" {% if s == sport %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>From</label>
+      <input name="from" type="date" value="{{ date_from }}" />
+    </div>
+    <div class="field">
+      <label>To</label>
+      <input name="to" type="date" value="{{ date_to }}" />
+    </div>
+    <button class="btn" type="submit">Run Report</button>
+    <a class="btn ghost" href="{{ url_for('reports_pdf', sport=sport, **{'from': date_from, 'to': date_to}) }}">Download PDF</a>
+  </form>
+</section>
+
+<section class="stats">
+  <div class="stat-card">
+    <h3>Players ({{ sport }})</h3>
+    <p>{{ player_count }}</p>
+  </div>
+  <div class="stat-card">
+    <h3>Matches</h3>
+    <p>{{ match_count }}</p>
+  </div>
+  <div class="stat-card">
+    <h3>Orders Total</h3>
+    <p>Rs {{ '%.2f'|format(order_total) }}</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Orders - Last 7 Days</h2>
+  <div class="chart-wrap">
+    <canvas id="ordersChart" width="400" height="200"></canvas>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const ctx = document.getElementById('ordersChart');
+  if (ctx && window.Chart) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ chart_labels|tojson }},
+        datasets: [{
+          label: 'Order Total',
+          data: {{ chart_values|tojson }},
+          borderColor: '#124e78',
+          backgroundColor: 'rgba(18, 78, 120, 0.15)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+</script>
+{% endblock %}

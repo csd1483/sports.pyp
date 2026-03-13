@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Edit Order</h1>
+  <form class="form" method="post">
+    <div class="field">
+      <label>Buyer</label>
+      <input name="buyer" value="{{ order.buyer }}" required />
+    </div>
+    <div class="field">
+      <label>Item</label>
+      <input name="item" value="{{ order.item }}" required />
+    </div>
+    <div class="field">
+      <label>Quantity</label>
+      <input name="quantity" type="number" min="1" value="{{ order.quantity }}" required />
+    </div>
+    <div class="field">
+      <label>Unit Price (Rs)</label>
+      <input name="unit" type="number" step="0.01" min="1" value="{{ order.unit }}" required />
+    </div>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn ghost" href="{{ url_for('store_page') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

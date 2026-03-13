@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel auth">
+  <h1>Admin Panel Access</h1>
+  <p class="helper">Use passkey (fingerprint/Windows Hello) or PIN + OTP for access.</p>
+  {% if error %}
+    <div class="alert">{{ error }}</div>
+  {% endif %}
+  <div class="alert success">OTP (demo): <strong>{{ otp }}</strong></div>
+  <div class="alert success">Admin PIN (demo): <strong>{{ session.get('admin_pin') }}</strong></div>
+
+  <div class="panel">
+    <h2>Passkey (Fingerprint)</h2>
+    <div class="cta-actions">
+      <button class="btn" id="registerPasskey">Register Passkey</button>
+      <button class="btn ghost" id="loginPasskey">Use Passkey to Unlock</button>
+    </div>
+    <p class="helper">Passkeys use your device biometrics. Works on localhost.</p>
+  </div>
+
+  <form class="form" method="post">
+    <div class="field">
+      <label>Admin PIN</label>
+      <input name="pin" type="password" placeholder="Enter PIN" required />
+    </div>
+    <div class="field">
+      <label>OTP</label>
+      <input name="otp" placeholder="Enter OTP" required />
+    </div>
+    <div class="field">
+      <label>Fingerprint</label>
+      <label class="checkbox">
+        <input type="checkbox" name="fingerprint" required />
+        Confirm fingerprint scan (demo)
+      </label>
+    </div>
+    <button class="btn" type="submit">Unlock Admin</button>
+  </form>
+  <p class="helper">PIN and OTP change every time you open this page.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function postJSON(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    return res;
+  }
+
+  function bufferToBase64Url(buffer) {
+    return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBuffer(base64url) {
+    const padding = '='.repeat((4 - base64url.length % 4) % 4);
+    const base64 = (base64url + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const raw = atob(base64);
+    const buffer = new ArrayBuffer(raw.length);
+    const view = new Uint8Array(buffer);
+    for (let i = 0; i < raw.length; i++) view[i] = raw.charCodeAt(i);
+    return buffer;
+  }
+
+  function normalizePublicKeyOptions(options) {
+    options.challenge = base64UrlToBuffer(options.challenge);
+    if (options.user && options.user.id) options.user.id = base64UrlToBuffer(options.user.id);
+    if (options.allowCredentials) {
+      options.allowCredentials = options.allowCredentials.map(c => ({
+        ...c,
+        id: base64UrlToBuffer(c.id)
+      }));
+    }
+    return options;
+  }
+
+  function transformCredential(cred) {
+    return {
+      id: cred.id,
+      rawId: bufferToBase64Url(cred.rawId),
+      type: cred.type,
+      response: {
+        clientDataJSON: bufferToBase64Url(cred.response.clientDataJSON),
+        attestationObject: cred.response.attestationObject ? bufferToBase64Url(cred.response.attestationObject) : undefined,
+        authenticatorData: cred.response.authenticatorData ? bufferToBase64Url(cred.response.authenticatorData) : undefined,
+        signature: cred.response.signature ? bufferToBase64Url(cred.response.signature) : undefined,
+        userHandle: cred.response.userHandle ? bufferToBase64Url(cred.response.userHandle) : null
+      }
+    };
+  }
+
+  document.getElementById('registerPasskey').addEventListener('click', async () => {
+    const optRes = await postJSON('/webauthn/register/options');
+    if (!optRes.ok) return alert('Unable to start passkey registration');
+    const options = normalizePublicKeyOptions(await optRes.json());
+    const cred = await navigator.credentials.create({ publicKey: options });
+    const verify = await postJSON('/webauthn/register/verify', transformCredential(cred));
+    if (verify.ok) alert('Passkey registered');
+    else alert('Passkey registration failed');
+  });
+
+  document.getElementById('loginPasskey').addEventListener('click', async () => {
+    const optRes = await postJSON('/webauthn/auth/options');
+    if (!optRes.ok) return alert('No passkey registered');
+    const options = normalizePublicKeyOptions(await optRes.json());
+    const cred = await navigator.credentials.get({ publicKey: options });
+    const verify = await postJSON('/webauthn/auth/verify', transformCredential(cred));
+    if (verify.ok) window.location.href = '/admin/users';
+    else alert('Passkey login failed');
+  });
+</script>
+{% endblock %}

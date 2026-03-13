@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Project Overview</h1>
+    <p>A compact sports management platform that demonstrates full-stack skills: auth, roles, data persistence, and admin operations.</p>
+  </div>
+  <img src="{{ url_for('static', filename='img/ball.svg') }}" alt="Sports" class="hero-img" />
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Key Features</h2>
+    <ul class="list">
+      <li>Player registration with sport categories</li>
+      <li>Team management and roster assignment</li>
+      <li>Match scheduling and score updates</li>
+      <li>Store orders and billing flow</li>
+      <li>Role-based access and admin actions</li>
+      <li>Audit logs for accountability</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Tech Stack</h2>
+    <ul class="list">
+      <li>Python + Flask</li>
+      <li>SQLite for persistent storage</li>
+      <li>Secure password hashing</li>
+      <li>Responsive UI with custom CSS</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Why It Is Internship-Ready</h2>
+  <p class="helper">It covers core concepts recruiters test: CRUD, authentication, authorization, data modeling, UI, and admin tooling.</p>
+</section>
+
+<section class="gallery">
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/cricket.svg') }}" alt="Cricket" />
+    <h3>Cricket</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/football.svg') }}" alt="Football" />
+    <h3>Football</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/basketball.svg') }}" alt="Basketball" />
+    <h3>Basketball</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/badminton.svg') }}" alt="Badminton" />
+    <h3>Badminton</h3>
+  </div>
+</section>
+{% endblock %}

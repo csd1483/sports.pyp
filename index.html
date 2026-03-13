@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Choose One of the 3 Options</h1>
+    <p>These are the three best features to start a sports website. I implemented all three.</p>
+    {% if not session.get('user_id') %}
+      <div class="cta">
+        <a class="btn" href="{{ url_for('register') }}">Create Account</a>
+        <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+      </div>
+    {% endif %}
+    <div class="hero-stats stagger">
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.players if stats else 0 }}">0</span>
+        <span>Players</span>
+      </div>
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.matches if stats else 0 }}">0</span>
+        <span>Matches</span>
+      </div>
+      <div class="stat-pill">
+        <span class="count" data-count="{{ stats.orders if stats else 0 }}">0</span>
+        <span>Orders</span>
+      </div>
+    </div>
+  </div>
+  <img src="{{ url_for('static', filename='img/players.svg') }}" alt="Players" class="hero-img" />
+</section>
+
+<section class="gallery">
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/cricket.svg') }}" alt="Cricket" />
+    <h3>Cricket</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/football.svg') }}" alt="Football" />
+    <h3>Football</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/basketball.svg') }}" alt="Basketball" />
+    <h3>Basketball</h3>
+  </div>
+  <div class="gallery-card">
+    <img src="{{ url_for('static', filename='img/badminton.svg') }}" alt="Badminton" />
+    <h3>Badminton</h3>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Scan to Register or Give Feedback</h2>
+  <div class="qr-grid">
+    <div class="qr-card">
+      <img src="{{ url_for('qr_code', type='register') }}" alt="Register QR" />
+      <p>Register</p>
+      <p class="helper">Scan to create an account and explore the system.</p>
+    </div>
+    <div class="qr-card">
+      <img src="{{ url_for('qr_code', type='feedback') }}" alt="Feedback QR" />
+      <p>Feedback</p>
+      <p class="helper">Share your experience, bugs, and feature ideas.</p>
+    </div>
+  </div>
+  <div class="theme-switch">
+    <div>
+      <h3>Theme Switcher</h3>
+      <p class="helper">Choose a look before giving feedback.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn ghost" href="{{ url_for('set_theme', name='classic') }}">Classic Theme</a>
+      <a class="btn ghost" href="{{ url_for('set_theme', name='club') }}">Club Theme</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid stagger">
+  <a class="card" href="{{ url_for('players_page') }}">
+    <h2>Player Registration</h2>
+    <p>Add players with sport, age, and phone. Great for academies and clubs.</p>
+  </a>
+  <a class="card" href="{{ url_for('matches_page') }}">
+    <h2>Match Scheduler</h2>
+    <p>Create fixtures and update scores. Useful for leagues or tournaments.</p>
+  </a>
+  <a class="card" href="{{ url_for('store_page') }}">
+    <h2>Sports Store</h2>
+    <p>Place simple orders for items. Good for basic billing and inventory flow.</p>
+  </a>
+</section>
+
+<section class="note">
+  <h3>Why this mix?</h3>
+  <p>Player + Matches + Store gives a balanced sports website: people, events, and business.</p>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Launch Your Sports Operations in Minutes</h2>
+    <p>Use the admin tools, reporting, and analytics to run leagues or academies like a product team.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn ghost" href="{{ url_for('portfolio') }}">View Portfolio</a>
+  </div>
+</section>
+{% endblock %}

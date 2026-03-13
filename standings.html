@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Standings</h1>
+  <form class="form" method="get">
+    <div class="field">
+      <label>Sport</label>
+      <select name="sport" required>
+        {% for s in sports %}
+          <option value="{{ s }}" {% if s == sport %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Filter</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>{{ sport }} Standings</h2>
+  {% if not standings %}
+    <p class="empty">No completed matches for this sport yet.</p>
+  {% else %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>Played</th>
+        <th>Won</th>
+        <th>Draw</th>
+        <th>Lost</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in standings %}
+      <tr>
+        <td>{{ s.team }}</td>
+        <td>{{ s.played }}</td>
+        <td>{{ s.won }}</td>
+        <td>{{ s.draw }}</td>
+        <td>{{ s.lost }}</td>
+        <td>{{ s.points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endblock %}

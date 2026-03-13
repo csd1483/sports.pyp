@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel auth">
+  <h1>Login</h1>
+  {% if error %}
+    <div class="alert">{{ error }}</div>
+  {% endif %}
+  <form class="form" method="post">
+    <div class="field">
+      <label>Username</label>
+      <input name="username" required />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input name="password" type="password" required />
+    </div>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p class="helper">No account? <a href="{{ url_for('register') }}">Register here</a></p>
+</section>
+{% endblock %}

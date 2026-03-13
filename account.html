@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel auth">
+  <h1>Account Settings</h1>
+  {% if error %}
+    <div class="alert">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+    <div class="alert success">{{ success }}</div>
+  {% endif %}
+  <form class="form" method="post">
+    <div class="field">
+      <label>Current Password</label>
+      <input name="current" type="password" required />
+    </div>
+    <div class="field">
+      <label>New Password</label>
+      <input name="new_pass" type="password" required />
+    </div>
+    <div class="field">
+      <label>Confirm New Password</label>
+      <input name="confirm" type="password" required />
+    </div>
+    <button class="btn" type="submit">Update Password</button>
+  </form>
+</section>
+{% endblock %}

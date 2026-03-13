@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Admin: Users</h1>
+  <p class="helper">Reset user passwords or review roles.</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Created</th>
+        <th>Change Role</th>
+        <th>Reset Password</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.created_at }}</td>
+        <td>
+          <form class="score-form" method="post" action="{{ url_for('admin_role') }}">
+            <input type="hidden" name="user_id" value="{{ u.id }}" />
+            <select name="role" required>
+              <option value="user" {% if u.role == 'user' %}selected{% endif %}>User</option>
+              <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>
+            </select>
+            <button class="btn small" type="submit">Update</button>
+          </form>
+        </td>
+        <td>
+          <form class="score-form" method="post" action="{{ url_for('admin_reset') }}">
+            <input type="hidden" name="user_id" value="{{ u.id }}" />
+            <input name="new_pass" type="password" placeholder="New password" required />
+            <button class="btn small" type="submit">Reset</button>
+          </form>
+        </td>
+        <td>
+          <a class="btn small ghost" href="{{ url_for('admin_edit_user', user_id=u.id) }}">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

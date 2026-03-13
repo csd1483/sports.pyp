@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Player Registration</h1>
+  <img src="{{ url_for('static', filename='img/players.svg') }}" alt="Players" class="section-img" />
+  <div class="toolbar">
+    <a class="btn ghost" href="{{ url_for('export_players') }}">Export CSV</a>
+  </div>
+  <form class="form" method="get">
+    <div class="field">
+      <label>Filter by Sport</label>
+      <select name="sport">
+        <option value="">All</option>
+        {% for s in sports %}
+          <option value="{{ s }}" {% if s == sport_filter %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Apply</button>
+    {% if max_players %}
+      <p class="helper">Max players for {{ sport_filter }}: {{ max_players }} (others are Subs)</p>
+    {% endif %}
+  </form>
+  <form class="form" method="post">
+    <div class="field">
+      <label>Name</label>
+      <input name="name" placeholder="Full name" required />
+    </div>
+    <div class="field">
+      <label>Sport</label>
+      <select name="sport" required>
+        <option value="" disabled selected>Select sport</option>
+        {% for s in sports %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Age</label>
+      <input name="age" type="number" min="5" max="70" placeholder="Age" required />
+    </div>
+    <div class="field">
+      <label>Phone</label>
+      <input name="phone" placeholder="Optional" />
+    </div>
+    <div class="field">
+      <label>Team</label>
+      <select name="team_id">
+        <option value="">No team</option>
+        {% for t in teams %}
+          <option value="{{ t.id }}">{{ t.name }} ({{ t.sport }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Add Player</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Update Player Stats</h2>
+  <form class="form" method="post" action="{{ url_for('update_player_stats') }}">
+    <div class="field">
+      <label>Player</label>
+      <select name="player_id" required>
+        <option value="" disabled selected>Select player</option>
+        {% for p in players %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Matches Played</label>
+      <input name="matches_played" type="number" min="0" value="0" required />
+    </div>
+    <div class="field">
+      <label>Goals</label>
+      <input name="goals" type="number" min="0" value="0" required />
+    </div>
+    <div class="field">
+      <label>Assists</label>
+      <input name="assists" type="number" min="0" value="0" required />
+    </div>
+    {% if session.get('role') == 'admin' %}
+      <button class="btn" type="submit">Save Stats</button>
+    {% else %}
+      <p class="helper">Only admins can update stats.</p>
+    {% endif %}
+  </form>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Top Goals</h2>
+    {% if not top_goals %}
+      <p class="empty">No stats yet.</p>
+    {% else %}
+      <ul class="list">
+        {% for p in top_goals %}
+          <li>{{ p.name }} - {{ p.goals }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+  <div class="panel">
+    <h2>Top Assists</h2>
+    {% if not top_assists %}
+      <p class="empty">No stats yet.</p>
+    {% else %}
+      <ul class="list">
+        {% for p in top_assists %}
+          <li>{{ p.name }} - {{ p.assists }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Registered Players</h2>
+  {% if not players %}
+    <p class="empty">No players added yet.</p>
+  {% else %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Sport</th>
+        <th>Age</th>
+        <th>Phone</th>
+        <th>Team</th>
+        <th>MP</th>
+        <th>Goals</th>
+        <th>Assists</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in players %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.sport }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.phone or '-' }}</td>
+        <td>{{ p.team_name or '-' }}</td>
+        <td>{{ p.matches_played }}</td>
+        <td>{{ p.goals }}</td>
+        <td>{{ p.assists }}</td>
+        <td>{{ p.status or '-' }}</td>
+        <td>{{ p.joined }}</td>
+        <td class="action-cell">
+          {% if session.get('role') == 'admin' %}
+            <a class="btn small ghost" href="{{ url_for('edit_player', player_id=p.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_player', player_id=p.id) }}" class="inline-form" onsubmit="return confirm('Delete this player?');">
+              <button class="btn small danger" type="submit">Delete</button>
+            </form>
+          {% else %}
+            <span class="helper">Admin only</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endblock %}
